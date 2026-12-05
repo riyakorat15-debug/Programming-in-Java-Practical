@@ -1,0 +1,55 @@
+import java.sql.*;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/college",
+                "root",
+                "password"
+            );
+
+            System.out.print("Enter Student ID: ");
+            int id = sc.nextInt();
+
+            System.out.print("Enter Student Name: ");
+            String name = sc.next();
+
+            System.out.print("Enter Student Marks: ");
+            int marks = sc.nextInt();
+
+            String query = "INSERT INTO student VALUES (?, ?, ?)";
+            PreparedStatement ps = con.prepareStatement(query);
+
+            ps.setInt(1, id);
+            ps.setString(2, name);
+            ps.setInt(3, marks);
+
+            int rows = ps.executeUpdate();
+            System.out.println(rows + " Record Inserted Successfully.");
+
+            String displayQuery = "SELECT * FROM student";
+            PreparedStatement ps2 = con.prepareStatement(displayQuery);
+            ResultSet rs = ps2.executeQuery();
+
+            System.out.println("Student Records:");
+
+            while (rs.next()) {
+                System.out.println(
+                    rs.getInt("id") + " " +
+                    rs.getString("name") + " " +
+                    rs.getInt("marks")
+                );
+            }
+
+            con.close();
+            sc.close();
+        }
+        catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
