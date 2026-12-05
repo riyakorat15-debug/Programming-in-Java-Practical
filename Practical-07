@@ -1,0 +1,31 @@
+class NumberTask implements Runnable {
+    public void run() {
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(Thread.currentThread().getName() + ": " + i);
+        }
+    }
+}
+
+class AlphabetTask implements Runnable {
+    public void run() {
+        for (char ch = 'A'; ch <= 'J'; ch++) {
+            System.out.println(Thread.currentThread().getName() + ": " + ch);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Thread t1 = new Thread(new NumberTask());
+        Thread t2 = new Thread(new AlphabetTask());
+
+        t1.setName("Number Thread");
+        t2.setName("Alphabet Thread");
+
+        t1.setPriority(Thread.MAX_PRIORITY);
+        t2.setPriority(Thread.MIN_PRIORITY);
+
+        t1.start();
+        t2.start();
+    }
+}
