@@ -1,0 +1,114 @@
+import java.sql.*;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/college",
+                "root",
+                "password"
+            );
+
+            int choice;
+
+            do {
+                System.out.println("\n1. Insert Record");
+                System.out.println("2. Display Records");
+                System.out.println("3. Update Record");
+                System.out.println("4. Delete Record");
+                System.out.println("5. Exit");
+
+                System.out.print("Enter your choice: ");
+                choice = sc.nextInt();
+
+                if (choice == 1) {
+                    System.out.print("Enter ID: ");
+                    int id = sc.nextInt();
+
+                    System.out.print("Enter Name: ");
+                    String name = sc.next();
+
+                    System.out.print("Enter Marks: ");
+                    int marks = sc.nextInt();
+
+                    PreparedStatement ps = con.prepareStatement(
+                        "INSERT INTO student VALUES (?, ?, ?)"
+                    );
+
+                    ps.setInt(1, id);
+                    ps.setString(2, name);
+                    ps.setInt(3, marks);
+
+                    int rows = ps.executeUpdate();
+                    System.out.println("Affected Rows: " + rows);
+                }
+
+                else if (choice == 2) {
+                    PreparedStatement ps = con.prepareStatement(
+                        "SELECT * FROM student"
+                    );
+
+                    ResultSet rs = ps.executeQuery();
+
+                    while (rs.next()) {
+                        System.out.println(
+                            rs.getInt("id") + " " +
+                            rs.getString("name") + " " +
+                            rs.getInt("marks")
+                        );
+                    }
+                }
+
+                else if (choice == 3) {
+                    System.out.print("Enter Student ID: ");
+                    int id = sc.nextInt();
+
+                    System.out.print("Enter New Marks: ");
+                    int marks = sc.nextInt();
+
+                    PreparedStatement ps = con.prepareStatement(
+                        "UPDATE student SET marks = ? WHERE id = ?"
+                    );
+
+                    ps.setInt(1, marks);
+                    ps.setInt(2, id);
+
+                    int rows = ps.executeUpdate();
+                    System.out.println("Affected Rows: " + rows);
+                }
+
+                else if (choice == 4) {
+                    System.out.print("Enter Student ID: ");
+                    int id = sc.nextInt();
+
+                    PreparedStatement ps = con.prepareStatement(
+                        "DELETE FROM student WHERE id = ?"
+                    );
+
+                    ps.setInt(1, id);
+
+                    int rows = ps.executeUpdate();
+                    System.out.println("Affected Rows: " + rows);
+                }
+
+                else if (choice == 5) {
+                    System.out.println("Program Ended.");
+                }
+
+                else {
+                    System.out.println("Invalid Choice.");
+                }
+
+            } while (choice != 5);
+
+            con.close();
+            sc.close();
+        }
+        catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
