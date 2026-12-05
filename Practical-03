@@ -1,0 +1,49 @@
+class Employee {
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println("Employee ID: " + id);
+        System.out.println("Employee Name: " + name);
+    }
+}
+
+class Manager extends Employee {
+    Manager(int id, String name) {
+        super(id, name);
+    }
+
+    @Override
+    void display() {
+        System.out.println("Manager Details");
+        super.display();
+    }
+}
+
+class Developer extends Employee {
+    Developer(int id, String name) {
+        super(id, name);
+    }
+
+    @Override
+    void display() {
+        System.out.println("Developer Details");
+        super.display();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager(101, "Riya");
+        Developer d = new Developer(102, "Priya");
+
+        m.display();
+        System.out.println("--------------");
+        d.display();
+    }
+}
