@@ -1,0 +1,9 @@
+package college;
+
+public class Student {
+    public void display() {
+        System.out.println("Student Name: Riya");
+        System.out.println("Course: BCA");
+        System.out.println("College: ABC College");
+    }
+}
